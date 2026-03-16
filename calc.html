@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Calculation Practice</title>
+
+<style>
+
+body{
+font-family: Arial;
+text-align:center;
+background:#f5f6fa;
+padding:20px;
+}
+
+table{
+border-collapse:collapse;
+margin:20px auto;
+}
+
+td{
+border:2px solid black;
+width:70px;
+height:40px;
+text-align:center;
+font-size:18px;
+}
+
+input{
+width:100%;
+height:100%;
+border:none;
+text-align:center;
+font-size:18px;
+outline:none;
+}
+
+.header{
+background:#e9ecef;
+font-weight:bold;
+}
+
+.correct{
+border:3px solid green !important;
+}
+
+.wrong{
+border:3px solid red !important;
+}
+
+button{
+padding:10px 20px;
+margin:10px;
+font-size:16px;
+cursor:pointer;
+}
+
+#answerContainer{
+margin-top:30px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h2>Calculation Practice Sheet</h2>
+
+<table id="practiceTable"></table>
+
+<button onclick="generateSheet()">New Sheet</button>
+<button onclick="checkAnswers()">Check Answer</button>
+<button onclick="showAnswers()">Show Answer Sheet</button>
+
+<div id="answerContainer"></div>
+
+<script>
+
+let topNumbers=[]
+let sideNumbers=[]
+const rows = 9
+const cols = 10
+
+function randomNumber(){
+return Math.floor(Math.random()*90)+10
+}
+
+function generateSheet(){
+
+topNumbers=[]
+sideNumbers=[]
+
+let table=document.getElementById("practiceTable")
+table.innerHTML=""
+document.getElementById("answerContainer").innerHTML=""
+
+let headerRow=document.createElement("tr")
+
+let empty=document.createElement("td")
+empty.className="header"
+headerRow.appendChild(empty)
+
+for(let c=0;c<cols;c++){
+
+let num=randomNumber()
+topNumbers.push(num)
+
+let td=document.createElement("td")
+td.className="header"
+td.innerText=num
+headerRow.appendChild(td)
+
+}
+
+table.appendChild(headerRow)
+
+for(let r=0;r<rows;r++){
+
+let row=document.createElement("tr")
+
+let num=randomNumber()
+sideNumbers.push(num)
+
+let sideCell=document.createElement("td")
+sideCell.className="header"
+sideCell.innerText=num
+row.appendChild(sideCell)
+
+for(let c=0;c<cols;c++){
+
+let cell=document.createElement("td")
+
+let input=document.createElement("input")
+input.type="number"
+
+cell.appendChild(input)
+row.appendChild(cell)
+
+}
+
+table.appendChild(row)
+
+}
+
+}
+
+function checkAnswers(){
+
+let table=document.getElementById("practiceTable")
+
+for(let r=1;r<=rows;r++){
+
+let row=table.rows[r]
+
+for(let c=1;c<=cols;c++){
+
+let cell=row.cells[c]
+let input=cell.querySelector("input")
+
+let userValue=parseInt(input.value)
+
+let correctValue = topNumbers[c-1] + sideNumbers[r-1]
+
+cell.classList.remove("correct","wrong")
+
+if(userValue === correctValue){
+
+cell.classList.add("correct")
+
+}else{
+
+cell.classList.add("wrong")
+
+}
+
+}
+
+}
+
+}
+
+function showAnswers(){
+
+let container=document.getElementById("answerContainer")
+
+let table="<h3>Answer Sheet</h3><table>"
+
+table+="<tr><td class='header'></td>"
+
+for(let c=0;c<cols;c++){
+table+="<td class='header'>"+topNumbers[c]+"</td>"
+}
+
+table+="</tr>"
+
+for(let r=0;r<rows;r++){
+
+table+="<tr>"
+
+table+="<td class='header'>"+sideNumbers[r]+"</td>"
+
+for(let c=0;c<cols;c++){
+
+let ans = topNumbers[c] + sideNumbers[r]
+
+table+="<td>"+ans+"</td>"
+
+}
+
+table+="</tr>"
+
+}
+
+table+="</table>"
+
+container.innerHTML=table
+
+}
+
+generateSheet()
+
+</script>
+
+</body>
+</html>
